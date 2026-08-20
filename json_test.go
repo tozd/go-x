@@ -221,6 +221,21 @@ func TestSaveJSONToDir(t *testing.T) {
 		assert.JSONEq(t, `{"id":"b","name":"Bob"}`, string(contentB))
 	})
 
+	t.Run("saves into directories the name gives", func(t *testing.T) {
+		t.Parallel()
+
+		dir := t.TempDir()
+		data := []doc{{ID: "d", Name: "Dana"}}
+		errE := x.SaveJSONToDir(context.Background(), dir, data, func(d doc) (string, errors.E) {
+			return filepath.Join("one", "two", d.ID), nil
+		})
+		assert.NoError(t, errE, "% -+#.1v", errE) //nolint:testifylint
+
+		content, err := os.ReadFile(filepath.Join(dir, "one", "two", "d.json")) //nolint:gosec
+		require.NoError(t, err)
+		assert.JSONEq(t, `{"id":"d","name":"Dana"}`, string(content))
+	})
+
 	t.Run("creates directory if missing", func(t *testing.T) {
 		t.Parallel()
 

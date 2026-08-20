@@ -141,6 +141,9 @@ func (d *Duration) UnmarshalJSON(b []byte) error {
 }
 
 // SaveJSONToDir saves each element of the slice into individual files with JSON representation to a directory.
+//
+// The name filename returns is relative to the directory and is suffixed with ".json", so it must not be
+// suffixed with it already. It may name directories under the directory, which are created as needed.
 func SaveJSONToDir[T any](ctx context.Context, dir string, data []T, filename func(T) (string, errors.E)) errors.E {
 	if len(data) == 0 {
 		return nil
@@ -176,7 +179,13 @@ func SaveJSONToDir[T any](ctx context.Context, dir string, data []T, filename fu
 
 		path := filepath.Join(dir, name+".json")
 
-		err := os.WriteFile(path, res.Bytes(), 0o644) //nolint:gosec,mnd
+		// The name may name directories of its own, which is how a caller lays the files out in a tree.
+		err := os.MkdirAll(filepath.Dir(path), 0o755) //nolint:gosec,mnd
+		if err != nil {
+			return errors.WithDetails(err, "path", filepath.Dir(path))
+		}
+
+		err = os.WriteFile(path, res.Bytes(), 0o644) //nolint:gosec,mnd
 		if err != nil {
 			return errors.WithDetails(err, "path", path)
 		}
