@@ -24,9 +24,9 @@ func CreateTempCertificateFiles(certPath, keyPath string, domains []string) erro
 	}
 
 	// Create a self-signed certificate.
-	template := x509.Certificate{ //nolint:exhaustruct
+	template := x509.Certificate{ //nolint:exhaustruct_v5
 		SerialNumber:          big.NewInt(1),
-		Subject:               pkix.Name{Organization: []string{"Test"}}, //nolint:exhaustruct
+		Subject:               pkix.Name{Organization: []string{"Test"}}, //nolint:exhaustruct_v5
 		NotBefore:             time.Now().UTC(),
 		NotAfter:              time.Now().UTC().Add(24 * time.Hour), //nolint:mnd
 		KeyUsage:              x509.KeyUsageKeyEncipherment | x509.KeyUsageDigitalSignature,
@@ -46,7 +46,7 @@ func CreateTempCertificateFiles(certPath, keyPath string, domains []string) erro
 		return errors.WithStack(err)
 	}
 	defer certFile.Close()                                                      //nolint:errcheck
-	err = pem.Encode(certFile, &pem.Block{Type: "CERTIFICATE", Bytes: certDER}) //nolint:exhaustruct
+	err = pem.Encode(certFile, &pem.Block{Type: "CERTIFICATE", Bytes: certDER}) //nolint:exhaustruct_v5
 	if err != nil {
 		return errors.WithStack(err)
 	}
@@ -62,7 +62,7 @@ func CreateTempCertificateFiles(certPath, keyPath string, domains []string) erro
 		return errors.WithStack(err)
 	}
 
-	err = pem.Encode(keyFile, &pem.Block{Type: "EC PRIVATE KEY", Bytes: privBytes}) //nolint:exhaustruct
+	err = pem.Encode(keyFile, &pem.Block{Type: "EC PRIVATE KEY", Bytes: privBytes}) //nolint:exhaustruct_v5
 	if err != nil {
 		return errors.WithStack(err)
 	}

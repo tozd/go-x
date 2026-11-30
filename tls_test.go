@@ -18,7 +18,7 @@ func TestCreateTempCertificateFiles(t *testing.T) {
 	certPath := filepath.Join(dir, "cert.pem")
 	keyPath := filepath.Join(dir, "key.pem")
 
-	errE := x.CreateTempCertificateFiles(certPath, keyPath, []string{"localhost"})
+	errE := x.CreateTempCertificateFiles(certPath, keyPath, []string{"localhost"}) //nolint:goconst
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	// Verify the files can be loaded as a valid TLS certificate pair.

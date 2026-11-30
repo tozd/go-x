@@ -27,7 +27,7 @@ func (f emptyFS) Open(name string) (fs.File, error) {
 
 // ReadDir implements fs.ReadDirFS.
 func (f emptyFS) ReadDir(name string) ([]fs.DirEntry, error) {
-	return nil, errors.WithStack(&fs.PathError{Op: "readdir", Path: name, Err: fs.ErrNotExist})
+	return nil, errors.WithStack(&fs.PathError{Op: "readdir", Path: name, Err: fs.ErrNotExist}) //nolint:goconst
 }
 
 // ReadFile implements fs.ReadFileFS.

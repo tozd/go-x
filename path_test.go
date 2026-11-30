@@ -19,7 +19,7 @@ func TestSafeFilename(t *testing.T) { //nolint:maintidx
 		// Normal filenames - should remain unchanged.
 		{
 			name:     "simple filename",
-			input:    "file.txt",
+			input:    "file.txt", //nolint:goconst
 			expected: "file.txt",
 		},
 		{
@@ -103,7 +103,7 @@ func TestSafeFilename(t *testing.T) { //nolint:maintidx
 		{
 			name:     "less than",
 			input:    "file<name.txt",
-			expected: "file_name.txt",
+			expected: "file_name.txt", //nolint:goconst
 		},
 		{
 			name:     "greater than",
@@ -165,7 +165,7 @@ func TestSafeFilename(t *testing.T) { //nolint:maintidx
 		{
 			name:     "CON uppercase",
 			input:    "CON",
-			expected: "_CON",
+			expected: "_CON", //nolint:goconst
 		},
 		{
 			name:     "con lowercase",

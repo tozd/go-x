@@ -15,27 +15,27 @@ import (
 // createTestFS creates a test filesystem with a standard structure.
 func createTestFS() fstest.MapFS {
 	return fstest.MapFS{
-		"file1.txt": {Data: []byte("content1")},
-		"file2.txt": {Data: []byte("content2")},
-		"dir1/file3.txt": {
+		"file1.txt": {Data: []byte("content1")}, //nolint:exhaustruct_v5
+		"file2.txt": {Data: []byte("content2")}, //nolint:exhaustruct_v5
+		"dir1/file3.txt": { //nolint:exhaustruct_v5
 			Data: []byte("content3"),
 		},
-		"dir1/file4.txt": {
+		"dir1/file4.txt": { //nolint:exhaustruct_v5
 			Data: []byte("content4"),
 		},
-		"dir1/subdir/file5.txt": {
+		"dir1/subdir/file5.txt": { //nolint:exhaustruct_v5
 			Data: []byte("content5"),
 		},
-		"dir2/file6.txt": {
+		"dir2/file6.txt": { //nolint:exhaustruct_v5
 			Data: []byte("content6"),
 		},
-		"dir2/subdir/file7.txt": {
+		"dir2/subdir/file7.txt": { //nolint:exhaustruct_v5
 			Data: []byte("content7"),
 		},
-		"secret/password.txt": {
+		"secret/password.txt": { //nolint:exhaustruct_v5
 			Data: []byte("secret"),
 		},
-		"secret/nested/key.txt": {
+		"secret/nested/key.txt": { //nolint:exhaustruct_v5
 			Data: []byte("key"),
 		},
 	}
@@ -479,13 +479,13 @@ func TestFilteredFS_PathPrefixMatching(t *testing.T) {
 	t.Parallel()
 
 	testFS := fstest.MapFS{
-		"test/file.txt": {
+		"test/file.txt": { //nolint:exhaustruct_v5
 			Data: []byte("test"),
 		},
-		"test2/file.txt": {
+		"test2/file.txt": { //nolint:exhaustruct_v5
 			Data: []byte("test2"),
 		},
-		"testdir/file.txt": {
+		"testdir/file.txt": { //nolint:exhaustruct_v5
 			Data: []byte("testdir"),
 		},
 	}
@@ -685,12 +685,12 @@ func TestFilteredFS_ReadLink(t *testing.T) {
 	t.Parallel()
 
 	testFS := fstest.MapFS{
-		"file1.txt": {Data: []byte("content1")},
-		"link.txt": {
+		"file1.txt": {Data: []byte("content1")}, //nolint:exhaustruct_v5
+		"link.txt": { //nolint:exhaustruct_v5
 			Mode: fs.ModeSymlink | 0o666,
 			Data: []byte("file1.txt"),
 		},
-		"secret/link.txt": {
+		"secret/link.txt": { //nolint:exhaustruct_v5
 			Mode: fs.ModeSymlink | 0o666,
 			Data: []byte("../file1.txt"),
 		},
@@ -770,13 +770,13 @@ func TestFilteredFS_NestedExclusions(t *testing.T) {
 	t.Parallel()
 
 	testFS := fstest.MapFS{
-		"a/b/c/d/file.txt": {
+		"a/b/c/d/file.txt": { //nolint:exhaustruct_v5
 			Data: []byte("nested"),
 		},
-		"a/b/file.txt": {
+		"a/b/file.txt": { //nolint:exhaustruct_v5
 			Data: []byte("ab"),
 		},
-		"a/file.txt": {
+		"a/file.txt": { //nolint:exhaustruct_v5
 			Data: []byte("a"),
 		},
 	}

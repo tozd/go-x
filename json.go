@@ -17,7 +17,7 @@ var ErrJSONUnmarshalExtraData = errors.Base("invalid data after top-level value"
 // UnmarshalWithoutUnknownFields is a standard JSON unmarshal, just
 // that it returns an error if there is any unknown field present in JSON.
 // It also adds JSON data to any error as an error detail.
-func UnmarshalWithoutUnknownFields(data []byte, v interface{}) errors.E {
+func UnmarshalWithoutUnknownFields(data []byte, v any) errors.E {
 	errE := DecodeJSONWithoutUnknownFields(bytes.NewReader(data), v)
 	if errE != nil {
 		errors.Details(errE)["json"] = string(data)
@@ -27,7 +27,7 @@ func UnmarshalWithoutUnknownFields(data []byte, v interface{}) errors.E {
 
 // MarshalWithoutEscapeHTML is a standard JSON marshal, just that
 // it does not escape HTML characters.
-func MarshalWithoutEscapeHTML(v interface{}) ([]byte, errors.E) {
+func MarshalWithoutEscapeHTML(v any) ([]byte, errors.E) {
 	buf := new(bytes.Buffer)
 	encoder := json.NewEncoder(buf)
 	encoder.SetEscapeHTML(false)
@@ -46,7 +46,7 @@ func MarshalWithoutEscapeHTML(v interface{}) ([]byte, errors.E) {
 // Unmarshal is a standard JSON unmarshal, just
 // that it returns an error with a stack trace and
 // adds JSON data as an error detail.
-func Unmarshal(data []byte, v interface{}) errors.E {
+func Unmarshal(data []byte, v any) errors.E {
 	err := json.Unmarshal(data, v)
 	if err != nil {
 		return errors.WithDetails(err, "json", string(data))
@@ -56,14 +56,14 @@ func Unmarshal(data []byte, v interface{}) errors.E {
 
 // Marshal is a standard JSON marshal, just
 // that it returns an error with a stack trace.
-func Marshal(v interface{}) ([]byte, errors.E) {
+func Marshal(v any) ([]byte, errors.E) {
 	b, err := json.Marshal(v)
 	return b, errors.WithStack(err)
 }
 
 // DecodeJSON reads one JSON object from reader and unmarshals it into v.
 // It errors if there is more data trailing after the object.
-func DecodeJSON(reader io.Reader, v interface{}) errors.E {
+func DecodeJSON(reader io.Reader, v any) errors.E {
 	decoder := json.NewDecoder(reader)
 	err := decoder.Decode(v)
 	if err != nil {
@@ -80,7 +80,7 @@ func DecodeJSON(reader io.Reader, v interface{}) errors.E {
 // unmarshals it into v.
 // It errors if there is more data trailing after the object.
 // It returns an error if there is any unknown field present in JSON.
-func DecodeJSONWithoutUnknownFields(reader io.Reader, v interface{}) errors.E {
+func DecodeJSONWithoutUnknownFields(reader io.Reader, v any) errors.E {
 	decoder := json.NewDecoder(reader)
 	decoder.DisallowUnknownFields()
 	err := decoder.Decode(v)

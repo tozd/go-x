@@ -183,7 +183,7 @@ func TestResponseSize(t *testing.T) {
 	t.Run("with content length", func(t *testing.T) {
 		t.Parallel()
 
-		resp := &http.Response{ //nolint:exhaustruct
+		resp := &http.Response{ //nolint:exhaustruct_v5
 			ContentLength: 42,
 			Header:        http.Header{},
 		}
@@ -195,7 +195,7 @@ func TestResponseSize(t *testing.T) {
 	t.Run("with x-goog header", func(t *testing.T) {
 		t.Parallel()
 
-		resp := &http.Response{ //nolint:exhaustruct
+		resp := &http.Response{ //nolint:exhaustruct_v5
 			ContentLength: -1,
 			Header: http.Header{
 				"X-Goog-Stored-Content-Length": []string{"100"},
@@ -209,7 +209,7 @@ func TestResponseSize(t *testing.T) {
 	t.Run("missing size", func(t *testing.T) {
 		t.Parallel()
 
-		resp := &http.Response{ //nolint:exhaustruct
+		resp := &http.Response{ //nolint:exhaustruct_v5
 			ContentLength: -1,
 			Header:        http.Header{},
 		}
